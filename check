@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -e
+export PYTHONDONTWRITEBYTECODE=1
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -t . -v
+python3 -B -m passkey_assert_check samples/valid.json
+python3 -B -m passkey_assert_check --json samples/valid.json
+for mode in text json; do
+  status=0
+  if [ "$mode" = json ]; then
+    python3 -B -m passkey_assert_check --json samples/fail.json || status=$?
+  else
+    python3 -B -m passkey_assert_check samples/fail.json || status=$?
+  fi
+  [ "$status" -eq 1 ]
+done
+for fixture in invalid_json odd_hex unknown_credential; do
+  status=0
+  python3 -B -m passkey_assert_check "tests/fixtures/$fixture.json" || status=$?
+  [ "$status" -eq 2 ]
+done

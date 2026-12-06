@@ -1,0 +1,91 @@
+{
+  "rp": {
+    "id": "example.com",
+    "origins": [
+      "https://example.com"
+    ],
+    "allow_cross_origin": false,
+    "top_origins": [],
+    "uv_required": true,
+    "counter_policy": "reject",
+    "uses_backup_state": true
+  },
+  "credentials": [
+    {
+      "id": "cred-synced",
+      "sign_count": 0,
+      "backup_eligible": true,
+      "backup_state": false,
+      "uv_initialized": false
+    },
+    {
+      "id": "cred-hardware",
+      "sign_count": 7,
+      "backup_eligible": false,
+      "backup_state": false,
+      "uv_initialized": false
+    }
+  ],
+  "events": [
+    {
+      "credential": "cred-synced",
+      "expected_challenge_b64url": "Y2hhbA",
+      "client_data": {
+        "type": "webauthn.get",
+        "challenge": "Y2hhbA",
+        "origin": "https://example.com"
+      },
+      "authenticator_data_hex": "a379a6f6eeafb9a55e378c118034e2751e682fab9f2d30ab13d2125586ce19471d00000000",
+      "uv_init_authorized": true,
+      "stated": {
+        "accepted": true,
+        "clone_signal": false,
+        "record": {
+          "sign_count": 0,
+          "backup_state": true,
+          "uv_initialized": true
+        }
+      }
+    },
+    {
+      "credential": "cred-hardware",
+      "expected_challenge_b64url": "Y2hhbA",
+      "client_data": {
+        "type": "webauthn.get",
+        "challenge": "Y2hhbA",
+        "origin": "https://example.com"
+      },
+      "authenticator_data_hex": "a379a6f6eeafb9a55e378c118034e2751e682fab9f2d30ab13d2125586ce19470500000008",
+      "uv_init_authorized": false,
+      "stated": {
+        "accepted": true,
+        "clone_signal": false,
+        "record": {
+          "sign_count": 8,
+          "backup_state": false,
+          "uv_initialized": false
+        }
+      }
+    },
+    {
+      "credential": "cred-hardware",
+      "expected_challenge_b64url": "Y2hhbA",
+      "client_data": {
+        "type": "webauthn.get",
+        "challenge": "Y2hhbA",
+        "origin": "https://example.com"
+      },
+      "authenticator_data_hex": "a379a6f6eeafb9a55e378c118034e2751e682fab9f2d30ab13d2125586ce19470500000008",
+      "uv_init_authorized": false,
+      "stated": {
+        "accepted": false,
+        "clone_signal": true,
+        "record": {
+          "sign_count": 8,
+          "backup_state": false,
+          "uv_initialized": false
+        }
+      }
+    }
+  ]
+}
